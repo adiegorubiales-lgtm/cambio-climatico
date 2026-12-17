@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <title>Misión Clima 2050: escape room</title>
+    <meta name="claude:search" content="Escape room educativo en español sobre el cambio climático. Tiene portada, introducción y cuatro misiones (molinos, bosques, animales y fusión de los polos), cada una con un tipo de juego distinto: verdadero o falso, test, emparejar y ordenar. Al completarlas se consigue una palabra secreta. Tarjetas de colores, estilo aula.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dosis:wght@400;600;800&display=swap">
+    <style>
+        :root {
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+            --bg: #EEF3F4;
+            --ink: #2B4A57;
+            --mute: #5A7683;
+            --card: #FFFFFF;
+            --line: #C9D9DE;
+            --bad: #B3391B;
+            --good: #2E7D5B
+        }
+
+        @media (prefers-color-scheme:dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #0F2230;
+                --ink: #E4F0F4;
+                --mute: #9DB8C4;
+                --card: #16303F;
+                --line: #2C4C5D;
+                --bad: #FF8A66;
+                --good: #5ED1A0
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #0F2230;
+            --ink: #E4F0F4;
+            --mute: #9DB8C4;
+            --card: #16303F;
+            --line: #2C4C5D;
+            --bad: #FF8A66;
+            --good: #5ED1A0
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: inherit
+        }
+
+        html {
+            scroll-padding-top: env(safe-area-inset-top, 0px)
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 400 19px/1.45 "Dosis", system-ui, -apple-system, "Segoe UI", sans-serif
+        }
+
+        main {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 18px 16px 40px
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            line-height: 1.05;
+            font-weight: 800;
+            margin: .3em 0 .3em
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            line-height: 1.1;
+            font-weight: 800;
+            margin: 0 0 .3em
+        }
+
+        p {
+            margin: .5em 0
+        }
+
+        .sub,
+        .mute {
+            color: var(--mute)
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 26px;
+            padding: 6px 0 14px
+        }
+
+        nav button {
+            background: none;
+            border: 0;
+            border-bottom: 3px solid transparent;
+            border-radius: 0;
+            color: var(--ink);
+            font: inherit;
+            padding: 4px 2px;
+            cursor: pointer
+        }
+
+        nav button[aria-current="true"] {
+            font-weight: 800;
+            border-bottom-color: var(--ink)
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer
+        }
+
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible {
+            outline: 3px solid #E08A2E;
+            outline-offset: 2px
+        }
+
+        .btn {
+            background: var(--ink);
+            color: var(--bg);
+            border: 0;
+            border-radius: 12px;
+            padding: 12px 22px;
+            font-weight: 800
+        }
+
+        .back {
+            background: none;
+            border: 0;
+            color: var(--mute);
+            padding: 4px 0;
+            font-weight: 600
+        }
+
+        .pill {
+            background: #fff;
+            border: 0;
+            border-radius: 12px;
+            padding: 10px 14px;
+            font-weight: 800;
+            width: 100%;
+            letter-spacing: .02em
+        }
+
+        .cover {
+            background: #1F5A5E;
+            color: #fff;
+            border-radius: 24px;
+            padding: 44px 24px;
+            min-height: 72vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 14px;
+            align-items: flex-start
+        }
+
+        .cover h1 {
+            font-size: 3.4rem
+        }
+
+        .cover p {
+            font-size: 1.3rem;
+            margin: 0
+        }
+
+        .bars {
+            display: flex;
+            gap: 8px
+        }
+
+        .bars i {
+            width: 44px;
+            height: 14px;
+            border-radius: 7px
+        }
+
+        .cover .pill {
+            width: auto;
+            color: #1F5A5E;
+            padding: 13px 30px;
+            font-size: 1.15rem
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 14px;
+            margin-top: 18px
+        }
+
+        .mc {
+            border-radius: 18px;
+            padding: 16px;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            gap: 8px
+        }
+
+        .mc h2 {
+            min-height: 2.2em
+        }
+
+        .mc svg {
+            width: 100%;
+            height: 96px
+        }
+
+        .mc .ty {
+            margin: 0;
+            font-weight: 600;
+            opacity: .95
+        }
+
+        .panel {
+            background: var(--card);
+            border: 2px solid var(--line);
+            border-radius: 18px;
+            padding: 16px;
+            margin: 14px 0
+        }
+
+        .q {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .q:last-child {
+            border: 0
+        }
+
+        .q span {
+            flex: 1
+        }
+
+        .ch {
+            display: flex;
+            gap: 6px
+        }
+
+        .ch button {
+            min-width: 44px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border: 2px solid var(--line);
+            background: transparent;
+            color: var(--ink);
+            font-weight: 800
+        }
+
+        .ch button.on {
+            background: var(--ink);
+            color: var(--bg);
+            border-color: var(--ink)
+        }
+
+        select,
+        input[type=text] {
+            font: inherit;
+            padding: 10px;
+            border-radius: 10px;
+            border: 2px solid var(--line);
+            background: var(--bg);
+            color: var(--ink);
+            max-width: 48%
+        }
+
+        input[type=text] {
+            max-width: 100%;
+            width: 100%;
+            margin: .6em 0
+        }
+
+        fieldset {
+            border: 0;
+            border-bottom: 1px solid var(--line);
+            padding: 10px 0;
+            margin: 0
+        }
+
+        fieldset:last-child {
+            border: 0
+        }
+
+        legend {
+            font-weight: 800;
+            padding: 0
+        }
+
+        label {
+            display: block;
+            padding: 5px 0;
+            cursor: pointer
+        }
+
+        .row {
+            margin-top: 12px
+        }
+
+        .msg {
+            min-height: 1.4em;
+            font-weight: 800;
+            margin: .6em 0
+        }
+
+        .bad {
+            color: var(--bad)
+        }
+
+        .good {
+            color: var(--good)
+        }
+
+        .slots {
+            display: flex;
+            gap: 10px;
+            margin: 16px 0
+        }
+
+        .slot {
+            width: 60px;
+            height: 68px;
+            border: 2px solid var(--line);
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            font-size: 2.2rem;
+            font-weight: 800
+        }
+
+        .slot.got {
+            color: #fff;
+            border-color: transparent
+        }
+
+        ul {
+            padding-left: 1.2em
+        }
+
+        li {
+            margin: .3em 0
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <nav id="nav" hidden><button data-t="intro">Introducción</button><button data-t="mis">Misiones</button><button data-t="code">Código</button></nav>
+        <div id="v"></div>
+    </main>
+    <script>
+        var ICON = {
+            molinos: '<svg viewBox="0 0 120 90" aria-hidden="true"><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M40 88V40M40 40l-4-24M40 40l22 10M40 40L22 52"/><path d="M85 88V55M85 55l-3-18M85 55l15 7M85 55L72 64"/></g></svg>',
+            bosques: '<svg viewBox="0 0 120 90" aria-hidden="true"><path d="M60 88V50" stroke="#3B2A1E" stroke-width="7" stroke-linecap="round"/><circle cx="60" cy="34" r="26" fill="#A8D98A"/><circle cx="40" cy="48" r="16" fill="#A8D98A"/><circle cx="80" cy="48" r="16" fill="#A8D98A"/></svg>',
+            animales: '<svg viewBox="0 0 120 90" aria-hidden="true"><g fill="#E8B96A"><rect x="30" y="30" width="12" height="60" rx="6"/><ellipse cx="38" cy="26" rx="16" ry="10" transform="rotate(-20 38 26)"/><rect x="72" y="50" width="12" height="40" rx="6"/><ellipse cx="80" cy="46" rx="14" ry="9" transform="rotate(-20 80 46)"/></g><g fill="#8A5A2B"><circle cx="36" cy="55" r="3"/><circle cx="37" cy="72" r="3"/><circle cx="78" cy="68" r="3"/></g></svg>',
+            polos: '<svg viewBox="0 0 120 90" aria-hidden="true"><path d="M10 60h100l-12 22H24z" fill="#8CCBCE"/><path d="M30 60l18-34 14 14 12-22 16 42z" fill="#fff"/></svg>'
+        };
+        var M = [{
+                id: "molinos",
+                n: "Molinos",
+                c: "#C9703F",
+                L: "V",
+                ty: "tf",
+                sub: "Verdadero o falso",
+                txt: "decide si cada frase sobre la energía eólica y las renovables es verdadera o falsa.",
+                d: [
+                    ["La energía eólica no emite CO₂ mientras genera electricidad.", true],
+                    ["Los aerogeneradores producen electricidad aunque no haya nada de viento.", false],
+                    ["En muchos países, solar y eólica están entre las formas más baratas de generar electricidad nueva.", true],
+                    ["El carbón es la fuente de electricidad con menos emisiones.", false],
+                    ["Para llegar a cero emisiones basta con pasar la electricidad a renovable; el transporte y la industria no importan.", false]
+                ],
+                f: "La eólica y la solar crecen rápido, pero para llegar a cero emisiones también hay que transformar el transporte, la industria y la agricultura."
+            },
+            {
+                id: "bosques",
+                n: "Bosques",
+                c: "#4F8B38",
+                L: "I",
+                ty: "test",
+                sub: "Tipo test",
+                txt: "elige la respuesta correcta en cada pregunta.",
+                d: [
+                    ["¿Qué gas absorben los árboles al crecer?", ["Oxígeno", "Dióxido de carbono", "Nitrógeno"], 1],
+                    ["¿Cuál es la principal causa de pérdida de bosques tropicales?", ["Los terremotos", "El exceso de lluvia", "La expansión agrícola y ganadera"], 2],
+                    ["¿Qué ocurre con el carbono almacenado cuando se quema un bosque?", ["Desaparece", "Vuelve a la atmósfera como CO₂", "Se convierte en agua"], 1]
+                ],
+                f: "Proteger los bosques evita liberar el carbono que almacenan y mantiene una de nuestras mejores herramientas para absorber CO₂."
+            },
+            {
+                id: "animales",
+                n: "Animales",
+                c: "#8F6F5A",
+                L: "D",
+                ty: "match",
+                sub: "Emparejar",
+                txt: "une cada animal con la amenaza climática que más le afecta.",
+                o: ["Arena más caliente que altera la proporción de machos y hembras", "Pérdida del hielo marino donde caza", "Deshielo de las plataformas donde cría", "Blanqueamiento por aguas más cálidas"],
+                d: [
+                    ["Oso polar", 1],
+                    ["Coral", 3],
+                    ["Pingüino emperador", 2],
+                    ["Tortuga marina", 0]
+                ],
+                f: "Cada especie depende de un clima concreto: cuando cambia, muchas pierden hábitat, alimento o lugares de cría."
+            },
+            {
+                id: "polos",
+                n: "Fusión de los polos",
+                c: "#2F9395",
+                L: "A",
+                ty: "order",
+                sub: "Ordenar",
+                txt: "coloca en orden la cadena de causas y efectos.",
+                d: ["Aumentan los gases de efecto invernadero en la atmósfera", "La atmósfera y el océano se calientan", "El hielo de los polos y los glaciares se derrite", "Sube el nivel del mar", "Aumentan las inundaciones en las costas"],
+                f: "El nivel del mar sube por el deshielo de glaciares y capas de hielo, y también porque el agua se dilata al calentarse."
+            }
+        ];
+        var tab = "cover",
+            cur = null,
+            done = {},
+            st = {},
+            V = document.getElementById("v"),
+            N = document.getElementById("nav");
+
+        function $(s) {
+            return V.querySelector(s)
+        }
+
+        function go(t, m) {
+            tab = t;
+            cur = m == null ? null : m;
+            st = {
+                a: [],
+                o: [2, 4, 0, 3, 1]
+            };
+            render();
+            window.scrollTo(0, 0)
+        }
+
+        function render() {
+            N.hidden = tab === "cover" || tab === "win";
+            [].forEach.call(N.children, function(b) {
+                b.setAttribute("aria-current", b.dataset.t === tab)
+            });
+            ({
+                cover: cover,
+                intro: intro,
+                mis: function() {
+                    cur == null ? menu() : mission(cur)
+                },
+                code: code,
+                win: win
+            })[tab]()
+        }
+        N.onclick = function(e) {
+            if (e.target.dataset.t) go(e.target.dataset.t)
+        };
+
+        function say(t, g) {
+            var e = $("#msg");
+            e.textContent = t;
+            e.className = "msg " + (g ? "good" : "bad")
+        }
+
+        function cover() {
+            var b = "";
+            M.forEach(function(m) {
+                b += '<i style="background:' + m.c + '"></i>'
+            });
+            V.innerHTML = '<section class="cover"><div class="bars">' + b + '</div><h1>Misión Clima 2050</h1><p>Un escape room sobre el cambio climático</p><button class="pill" id="s">Empezar</button></section>';
+            $("#s").onclick = function() {
+                go("intro")
+            }
+        }
+
+        function intro() {
+            V.innerHTML = '<h1>Introducción</h1><p class="sub">Estás atrapado en el búnker de una estación climática. La puerta solo se abre con una palabra de cuatro letras, y cada misión esconde una.</p><div class="panel"><h2>Antes de entrar</h2><ul><li>La Tierra ya se ha calentado alrededor de 1,1 °C desde la era preindustrial.</li><li>La causa principal es la quema de carbón, petróleo y gas, que libera CO₂.</li><li>Cada décima de grado que evitamos protege ecosistemas y personas.</li></ul></div><div class="panel"><h2>Cómo se juega</h2><p>Hay cuatro misiones y cada una es distinta: verdadero o falso, tipo test, emparejar y ordenar. Completa todas, reúne las letras y escribe la palabra en la pestaña Código.</p></div><button class="btn" id="g">Ir a las misiones</button>';
+            $("#g").onclick = function() {
+                go("mis")
+            }
+        }
+
+        function menu() {
+            var h = '<h1>Selecciona una misión</h1><p class="sub">Cuatro misiones, cuatro formas de jugar. Cada una te da una letra del código.</p><div class="grid">';
+            M.forEach(function(m, i) {
+                h += '<div class="mc" style="background:' + m.c + '"><h2>' + m.n + '</h2>' + ICON[m.id] + '<p class="ty">' + m.sub + '</p><button class="pill" style="color:' + m.c + '" data-i="' + i + '">' + (done[m.id] ? "Letra " + m.L + " ✓" : "Empezar ›") + '</button></div>'
+            });
+            V.innerHTML = h + '</div>';
+            [].forEach.call(V.querySelectorAll(".pill"), function(b) {
+                b.onclick = function() {
+                    go("mis", +b.dataset.i)
+                }
+            })
+        }
+
+        function mission(i) {
+            var m = M[i];
+            V.innerHTML = '<button class="back" id="bk">‹ Misiones</button><h1 style="color:' + m.c + '">' + m.n + '</h1><p class="sub">' + m.sub + ': ' + m.txt + '</p><div class="panel" id="pn"></div><button class="btn" id="ck">Comprobar</button><p class="msg" id="msg" role="status"></p>';
+            $("#bk").onclick = function() {
+                go("mis")
+            };
+            $("#ck").onclick = check;
+            body(m)
+        }
+
+        function body(m) {
+            var p = $("#pn"),
+                h = "";
+            if (m.ty === "tf") {
+                m.d.forEach(function(x, i) {
+                    h += '<div class="q"><span>' + x[0] + '</span><div class="ch" data-i="' + i + '"><button data-v="1" aria-label="Verdadero">V</button><button data-v="0" aria-label="Falso">F</button></div></div>'
+                });
+                p.innerHTML = h;
+                [].forEach.call(p.querySelectorAll(".ch"), function(c) {
+                    [].forEach.call(c.children, function(b) {
+                        b.onclick = function() {
+                            st.a[+c.dataset.i] = b.dataset.v === "1";
+                            [].forEach.call(c.children, function(y) {
+                                y.classList.toggle("on", y === b)
+                            })
+                        }
+                    })
+                })
+            } else if (m.ty === "test") {
+                m.d.forEach(function(x, i) {
+                    h += '<fieldset><legend>' + x[0] + '</legend>';
+                    x[1].forEach(function(o, j) {
+                        h += '<label><input type="radio" name="q' + i + '" value="' + j + '"> ' + o + '</label>'
+                    });
+                    h += '</fieldset>'
+                });
+                p.innerHTML = h
+            } else if (m.ty === "match") {
+                m.d.forEach(function(x, i) {
+                    h += '<div class="q"><span>' + x[0] + '</span><select aria-label="' + x[0] + '"><option value="">Elige…</option>' + m.o.map(function(o, j) {
+                        return '<option value="' + j + '">' + o + '</option>'
+                    }).join("") + '</select></div>'
+                });
+                p.innerHTML = h
+            } else ord(m)
+        }
+
+        function ord(m) {
+            var h = '<p class="mute">Usa las flechas para ordenar los pasos, del primero al último.</p>';
+            st.o.forEach(function(k, j) {
+                h += '<div class="q"><span>' + m.d[k] + '</span><div class="ch"><button data-j="' + j + '" data-s="-1" aria-label="Subir">▲</button><button data-j="' + j + '" data-s="1" aria-label="Bajar">▼</button></div></div>'
+            });
+            var p = $("#pn");
+            p.innerHTML = h;
+            [].forEach.call(p.querySelectorAll("button"), function(b) {
+                b.onclick = function() {
+                    var j = +b.dataset.j,
+                        t = j + Number(b.dataset.s);
+                    if (t < 0 || t >= st.o.length) return;
+                    var x = st.o[j];
+                    st.o[j] = st.o[t];
+                    st.o[t] = x;
+                    ord(m)
+                }
+            })
+        }
+
+        function check() {
+            var m = M[cur],
+                r = 0,
+                n = m.d.length,
+                i, c;
+            if (m.ty === "tf") {
+                for (i = 0; i < n; i++) {
+                    if (st.a[i] === undefined) return say("Marca verdadero o falso en todas las frases.");
+                    r += st.a[i] === m.d[i][1] ? 1 : 0
+                }
+            } else if (m.ty === "test") {
+                for (i = 0; i < n; i++) {
+                    c = V.querySelector("input[name=q" + i + "]:checked");
+                    if (!c) return say("Responde todas las preguntas.");
+                    r += +c.value === m.d[i][2] ? 1 : 0
+                }
+            } else if (m.ty === "match") {
+                var s = V.querySelectorAll("select");
+                for (i = 0; i < n; i++) {
+                    if (s[i].value === "") return say("Empareja todos los animales.");
+                    r += +s[i].value === m.d[i][1] ? 1 : 0
+                }
+            } else {
+                for (i = 0; i < n; i++) r += st.o[i] === i ? 1 : 0
+            }
+            if (r < n) return say(r + " de " + n + " correctas. Revisa y vuelve a probar.");
+            done[m.id] = 1;
+            var all = M.every(function(x) {
+                return done[x.id]
+            });
+            V.innerHTML = '<div class="panel"><h1>Misión completada</h1><div class="slot got" style="background:' + m.c + '">' + m.L + '</div><p>Has conseguido la letra <strong>' + m.L + '</strong>.</p><p class="mute">' + m.f + '</p><button class="btn" id="nx">' + (all ? "Ir al código" : "Volver a las misiones") + '</button></div>';
+            $("#nx").onclick = function() {
+                go(all ? "code" : "mis")
+            };
+            window.scrollTo(0, 0)
+        }
+
+        function code() {
+            var h = '<h1>Código</h1><p class="sub">Reúne las cuatro letras, en el orden de las misiones, y escribe la palabra que abre la puerta. Pista: es lo que protegen los bosques, los animales, los polos y la energía limpia.</p><div class="slots">';
+            M.forEach(function(m) {
+                h += done[m.id] ? '<div class="slot got" style="background:' + m.c + '">' + m.L + '</div>' : '<div class="slot">?</div>'
+            });
+            V.innerHTML = h + '</div><input type="text" id="cd" maxlength="4" autocomplete="off" placeholder="Palabra de 4 letras" aria-label="Código"><button class="btn" id="ok">Abrir la puerta</button><p class="msg" id="msg" role="status"></p>';
+
+            function f() {
+                if (!M.every(function(m) {
+                        return done[m.id]
+                    })) return say("Aún te faltan misiones por completar.");
+                if ($("#cd").value.trim().toLowerCase() === "vida") go("win");
+                else say("Ese no es el código. Ordena las letras según las misiones.")
+            }
+            $("#ok").onclick = f;
+            $("#cd").onkeydown = function(e) {
+                if (e.key === "Enter") f()
+            }
+        }
+
+        function win() {
+            V.innerHTML = '<section class="cover"><h1>¡Puerta abierta!</h1><p>El código era VIDA. Has completado las cuatro misiones.</p><p>Cada décima de grado que evitamos protege bosques, animales, hielo y comunidades costeras.</p><button class="pill" id="ag">Jugar de nuevo</button></section>';
+            $("#ag").onclick = function() {
+                done = {};
+                go("cover")
+            }
+        }
+        go("cover");
+    </script>
+</body>
+
+</html>
